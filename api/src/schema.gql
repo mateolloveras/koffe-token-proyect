@@ -1,0 +1,62 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type Coffe {
+  id: Float!
+  name: String!
+  price: Float!
+  stock: Float!
+  transactions: [Transactions!]
+}
+
+type Transactions {
+  id: Float!
+  amount: Float!
+  type: String!
+  createdAt: DateTime!
+  wallet: Wallet!
+  coffe: Coffe
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type Wallet {
+  id: Float!
+  walletAddress: String!
+  balance: Float!
+  user: User!
+  transactions: [Transactions!]
+}
+
+type User {
+  id: Float!
+  name: String!
+  lastName: String!
+  email: String!
+  wallets: [Wallet!]
+}
+
+type Query {
+  users: [User!]!
+  getBalance(address: String!): String!
+  getAvailablesCoffes: [Coffe!]!
+}
+
+type Mutation {
+  createUser(createUserInput: CreateUserInput!): User!
+  deleteUser(id: Float!): User!
+  transfer(to: String!, amount: Float!): String!
+  buyTokens(walletId: Int!, amount: Int!): Wallet!
+  buyCoffe(walletId: Int!, coffeId: Int!): String!
+}
+
+input CreateUserInput {
+  name: String!
+  lastName: String!
+  email: String!
+  walletAddress: String!
+}
